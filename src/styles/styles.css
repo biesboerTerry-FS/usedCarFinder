@@ -1,0 +1,162 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  background-image: url("/assets/car-finder-bg.jpg");
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 80px 50px 40px;
+}
+
+.hero-content h1 {
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 4rem;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.hero-content p {
+  color: #D3D3D3;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Form Panel */
+.form-panel {
+  background: #F2F2F2;
+  margin: 0 50px;
+  border-radius: 16px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Form Group with Border Labels */
+.form-group {
+  flex: 1;
+  position: relative;
+  border: 2px solid #E0E0E0;
+  border-radius: 8px;
+  background: #F2F2F2;
+  transition: all 0.3s ease;
+}
+
+.form-group.active {
+  border-color: #348FBC;
+}
+
+.form-group.disabled {
+  border-color: #E0E0E0;
+  background: #F8F8F8;
+}
+
+/* Border Label */
+.form-group .label {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  background: #F2F2F2;
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+  color: #348FBC;
+  text-transform: uppercase;
+}
+
+.form-group.disabled .label {
+  color: #909090;
+  background: #F2F2F2;
+}
+
+/* Select Styling */
+.form-group select {
+  width: 100%;
+  padding: 20px 16px 16px;
+  font-size: 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.form-group select:focus {
+  outline: none;
+}
+
+.form-group.disabled select {
+  cursor: not-allowed;
+  color: #909090;
+}
+
+/* Custom dropdown arrow */
+.form-group::after {
+  content: "▼";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #348FBC;
+  font-size: 0.75rem;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.form-group.disabled::after {
+  color: #909090;
+}
+
+/* Dropdown options */
+.form-group select option {
+  background: #F2F2F2;
+  color: #333;
+  padding: 10px;
+}
+
+.form-group select option:checked {
+  background: #348FBC;
+  color: #F2F2F2;
+}
+
+/* Loading state */
+.form-group.loading::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid #E0E0E0;
+  border-top: 2px solid #348FBC;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+/* Responsive Design *//*# sourceMappingURL=styles.css.map */

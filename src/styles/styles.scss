@@ -1,0 +1,240 @@
+$font: 'Open Sans', sans-serif;
+$font-medium: 500;
+$font-bold: 700;
+
+$primary-header: #f2f2f2;
+$subtext-color: #D3D3D3;
+$form-panel-bg: #F2F2F2;
+$form-disabled: #909090;
+$selected-option: #212121;
+
+$form-panel-divider: #E0E0E0;
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font;
+  background-image: url("/assets/car-finder-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+body>* {
+  position: relative;
+  z-index: 2;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  padding: 80px 0 40px 0;
+}
+
+.hero-content h1 {
+  color: #f2f2f2;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin: 30px 0 20px 160px;
+  line-height: 1;
+}
+
+.hero-content p {
+  color: #D3D3D3;
+  font-size: .8rem;
+  margin: 25px 0 -18px 160px;
+  padding: -5px 0 5px 0;
+  // font-weight: 400;
+  line-height: .9;
+  // opacity: 0.9;
+  letter-spacing: 1.3px;
+}
+
+/* Form Panel */
+.form-panel {
+  background: $form-panel-bg;
+  margin: -40px 150px 100px 150px;
+  border-radius: 10px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  position: relative;
+  align-items: flex-start;
+}
+
+.form-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #348FBC;
+  margin: 0 0 20px 0;
+  padding: 0;
+  // text-transform: uppercase;
+  letter-spacing: 0.5px;
+  align-self: flex-start;
+}
+
+.form-section h1:not(:first-child) {
+  color: #212121;
+}
+
+.select {
+  padding-left: 50px;
+}
+
+
+.vertical-divide {
+  width: 1px;
+  height: 130px;
+  background: #D3D3D3;
+  margin: 0 20px;
+}
+
+/* Form Group */
+.form-group {
+  position: relative;
+  border: 2px solid #E0E0E0;
+  border-radius: 8px;
+  background: #f2f2f2;
+  transition: all 0.3s ease;
+  min-height: 50px;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  margin-top: 0;
+  align-self: flex-start;
+}
+
+.form-group.active {
+  border-color: #348FBC;
+  box-shadow: 0 0 0 1px #348FBC;
+}
+
+/* Label positioned in border */
+.form-group .label {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  background: #F2f2f2;
+  padding: 0 8px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+  color: #348FBC;
+  // text-transform: uppercase;
+  z-index: 1;
+}
+
+.form-group.disabled .label {
+  color: #909090;
+  background: #f2f2f2;
+}
+
+.form-group.disabled {
+  border-color: #E0E0E0;
+  background: #f2f2f2;
+  opacity: 0.6;
+}
+
+/* Select Styling */
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  color: #333;
+  font-weight: 500;
+  text-align: left;
+  align-self: flex-start;
+}
+
+.form-group select:focus {
+  outline: none;
+}
+
+.form-group.disabled select {
+  cursor: not-allowed;
+  color: #909090;
+}
+
+.form-group::after {
+  content: '▼';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #348FBC;
+  font-size: 0.75rem;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.form-group.disabled::after {
+  color: #909090;
+}
+
+/* Dropdown options */
+.form-group select option {
+  background: #f2f2f2;
+  color: #333;
+  padding: 10px;
+}
+
+.form-group select option:checked {
+  background: #348FBC;
+  color: #f2f2f2;
+}
+
+.form-group.loading::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid #E0E0E0;
+  border-top: 2px solid #348FBC;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
